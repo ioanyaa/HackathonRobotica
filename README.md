@@ -1,1 +1,1 @@
-# HackathonRobotica
+# HackathonRobotics - Maze Solving
