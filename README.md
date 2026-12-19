@@ -1,4 +1,3 @@
-# HackathonRobotics - Maze Solving
 # NXP Cup Maze Solver & Line Follower — Hardware Documentation
 
 Technical documentation covering the **hardware architecture, completed assembly, and sensor wiring** of the autonomous **Maze Solver & Line Follower** robot built on the **NXP FRDM-MCXN947** development board and the **NXPCUP-Shield-FRDM-MCXN947**, upgraded with a **Pololu QTR-8A (`IRS02A` / `0J3761`)** infrared sensor array.
@@ -88,7 +87,7 @@ All components on the `NXPCUP-Shield-FRDM-MCXN947` are through-hole (THT) or pre
 
 Electrical checks passed prior to stacking the shield onto the `FRDM-MCXN947`: visual inspection of all joints, continuity/resistance checks confirming no shorts on `XT60` or `5V–GND` (`> 1 kΩ`), forward/reverse verification of `D1`, and `5.0V` regulation check on `U1`.
 
-![PCB Shield Close-Up](photos/pcb%20closeup.jpeg)
+![PCB Shield Close-Up](photos/pcb-closseup.jpeg)
 
 ---
 
