@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;nxpcup-linefollower/source/maze_solver(1).c&apos; to &apos;maze_solver.c&apos;" description="Rename resource &apos;maze_solver(1).c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="source/maze_solver(1).c" name="maze_solver.c" stamp="1797678378954" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;nxpcup-linefollower/source/maze_solver(1).h&apos; to &apos;maze_solver.h&apos;" description="Rename resource &apos;maze_solver(1).h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="source/maze_solver(1).h" name="maze_solver.h" stamp="1797678385749" updateReferences="true"/>
+</session>

@@ -1,0 +1,11 @@
+19:57:46 **** Incremental Build of configuration Debug for project nxpcup-linefollower ****
+make -r -j32 all 
+make[1]: Nothing to be done for 'main-build'.
+Performing post-build steps
+arm-none-eabi-size "nxpcup-linefollower.axf"; # arm-none-eabi-objcopy -v -O binary "nxpcup-linefollower.axf" "nxpcup-linefollower.bin" ; # checksum -p MCXN947 -d "nxpcup-linefollower.bin";
+   text	   data	    bss	    dec	    hex	filename
+  20620	     84	   8888	  29592	   7398	nxpcup-linefollower.axf
+ 
+
+19:57:46 Build Finished. 0 errors, 0 warnings. (took 259ms)
+

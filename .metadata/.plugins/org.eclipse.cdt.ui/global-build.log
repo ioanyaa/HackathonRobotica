@@ -1,0 +1,64 @@
+19:54:47 **** Incremental Build of configuration Debug for project nxpcup-linefollower ****
+make -r -j32 all 
+Building file: ../source/maze_solver.c
+Invoking: MCU C Compiler
+arm-none-eabi-gcc -std=gnu99 -D__REDLIB__ -DCPU_MCXN947VDF -DCPU_MCXN947VDF_cm33 -DCPU_MCXN947VDF_cm33_core0 -DMCUXPRESSO_SDK -DSDK_DEBUGCONSOLE=0 -DMCUX_META_BUILD -DMCXN947_cm33_core0_SERIES -DCR_INTEGER_PRINTF -DPRINTF_FLOAT_ENABLE=0 -D__MCUXPRESSO -D__USE_CMSIS -DDEBUG -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\drivers" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\CMSIS" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\CMSIS\m-profile" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\device" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\device\periph" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\utilities" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\utilities\str" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\utilities\debug_console_lite" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\component\uart" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\CMSIS_driver\Include" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\board" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\source" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\include" -O0 -fno-common -g3 -gdwarf-4 -mcpu=cortex-m33 -c -ffunction-sections -fdata-sections -fno-builtin -imacros "C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\source\mcux_config.h" -fmerge-constants -fmacro-prefix-map="../source/"= -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -D__REDLIB__ -fstack-usage -specs=redlib.specs -MMD -MP -MF"source/maze_solver.d" -MT"source/maze_solver.o" -MT"source/maze_solver.d" -o "source/maze_solver.o" "../source/maze_solver.c"
+Finished building: ../source/maze_solver.c
+ 
+Building target: nxpcup-linefollower.axf
+Invoking: MCU Linker
+arm-none-eabi-gcc -nostdlib -Xlinker -no-warn-rwx-segments -Xlinker -Map="nxpcup-linefollower.map" -Xlinker --gc-sections -Xlinker -print-memory-usage -Xlinker --sort-section=alignment -Xlinker --cref -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -T nxpcup-linefollower_Debug.ld -o "nxpcup-linefollower.axf" ./utilities/str/fsl_str.o  ./utilities/debug_console_lite/fsl_debug_console.o  ./utilities/fsl_assert.o ./utilities/fsl_memcpy.o  ./startup/boot_multicore_slave.o ./startup/startup_mcxn947_cm33_core0.o  ./source/hbridge.o ./source/main.o ./source/maze_solver.o ./source/semihost_hardfault.o  ./drivers/fsl_clock.o ./drivers/fsl_common.o ./drivers/fsl_common_arm.o ./drivers/fsl_ctimer.o ./drivers/fsl_edma.o ./drivers/fsl_edma_soc.o ./drivers/fsl_gpio.o ./drivers/fsl_inputmux.o ./drivers/fsl_lpflexcomm.o ./drivers/fsl_lpi2c.o ./drivers/fsl_lpi2c_cmsis.o ./drivers/fsl_lpi2c_edma.o ./drivers/fsl_lpuart.o ./drivers/fsl_pwm.o ./drivers/fsl_reset.o ./drivers/fsl_spc.o  ./device/system_MCXN947_cm33_core0.o  ./component/uart/fsl_adapter_lpuart.o  ./board/board.o ./board/clock_config.o ./board/hardware_init.o ./board/peripherals.o ./board/pin_mux.o   
+Memory region         Used Size  Region Size  %age Used
+  PROGRAM_FLASH0:       20704 B         1 MB      1.97%
+  PROGRAM_FLASH1:           0 B         1 MB      0.00%
+            SRAM:        8972 B       384 KB      2.28%
+           SRAMX:           0 B        96 KB      0.00%
+           SRAMH:           0 B        32 KB      0.00%
+         USB_RAM:           0 B         4 KB      0.00%
+Finished building target: nxpcup-linefollower.axf
+ 
+Performing post-build steps
+arm-none-eabi-size "nxpcup-linefollower.axf"; # arm-none-eabi-objcopy -v -O binary "nxpcup-linefollower.axf" "nxpcup-linefollower.bin" ; # checksum -p MCXN947 -d "nxpcup-linefollower.bin";
+   text	   data	    bss	    dec	    hex	filename
+  20620	     84	   8888	  29592	   7398	nxpcup-linefollower.axf
+ 
+19:55:04 **** Incremental Build of configuration Debug for project nxpcup-linefollower ****
+make -r -j32 all 
+make[1]: Nothing to be done for 'main-build'.
+Performing post-build steps
+arm-none-eabi-size "nxpcup-linefollower.axf"; # arm-none-eabi-objcopy -v -O binary "nxpcup-linefollower.axf" "nxpcup-linefollower.bin" ; # checksum -p MCXN947 -d "nxpcup-linefollower.bin";
+   text	   data	    bss	    dec	    hex	filename
+  20620	     84	   8888	  29592	   7398	nxpcup-linefollower.axf
+ 
+19:57:39 **** Incremental Build of configuration Debug for project nxpcup-linefollower ****
+make -r -j32 all 
+Building file: ../source/maze_solver.c
+Invoking: MCU C Compiler
+arm-none-eabi-gcc -std=gnu99 -D__REDLIB__ -DCPU_MCXN947VDF -DCPU_MCXN947VDF_cm33 -DCPU_MCXN947VDF_cm33_core0 -DMCUXPRESSO_SDK -DSDK_DEBUGCONSOLE=0 -DMCUX_META_BUILD -DMCXN947_cm33_core0_SERIES -DCR_INTEGER_PRINTF -DPRINTF_FLOAT_ENABLE=0 -D__MCUXPRESSO -D__USE_CMSIS -DDEBUG -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\drivers" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\CMSIS" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\CMSIS\m-profile" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\device" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\device\periph" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\utilities" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\utilities\str" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\utilities\debug_console_lite" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\component\uart" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\CMSIS_driver\Include" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\board" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\source" -I"C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\include" -O0 -fno-common -g3 -gdwarf-4 -mcpu=cortex-m33 -c -ffunction-sections -fdata-sections -fno-builtin -imacros "C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\source\mcux_config.h" -fmerge-constants -fmacro-prefix-map="../source/"= -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -D__REDLIB__ -fstack-usage -specs=redlib.specs -MMD -MP -MF"source/maze_solver.d" -MT"source/maze_solver.o" -MT"source/maze_solver.d" -o "source/maze_solver.o" "../source/maze_solver.c"
+Finished building: ../source/maze_solver.c
+ 
+Building target: nxpcup-linefollower.axf
+Invoking: MCU Linker
+arm-none-eabi-gcc -nostdlib -Xlinker -no-warn-rwx-segments -Xlinker -Map="nxpcup-linefollower.map" -Xlinker --gc-sections -Xlinker -print-memory-usage -Xlinker --sort-section=alignment -Xlinker --cref -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -T nxpcup-linefollower_Debug.ld -o "nxpcup-linefollower.axf" ./utilities/str/fsl_str.o  ./utilities/debug_console_lite/fsl_debug_console.o  ./utilities/fsl_assert.o ./utilities/fsl_memcpy.o  ./startup/boot_multicore_slave.o ./startup/startup_mcxn947_cm33_core0.o  ./source/hbridge.o ./source/main.o ./source/maze_solver.o ./source/semihost_hardfault.o  ./drivers/fsl_clock.o ./drivers/fsl_common.o ./drivers/fsl_common_arm.o ./drivers/fsl_ctimer.o ./drivers/fsl_edma.o ./drivers/fsl_edma_soc.o ./drivers/fsl_gpio.o ./drivers/fsl_inputmux.o ./drivers/fsl_lpflexcomm.o ./drivers/fsl_lpi2c.o ./drivers/fsl_lpi2c_cmsis.o ./drivers/fsl_lpi2c_edma.o ./drivers/fsl_lpuart.o ./drivers/fsl_pwm.o ./drivers/fsl_reset.o ./drivers/fsl_spc.o  ./device/system_MCXN947_cm33_core0.o  ./component/uart/fsl_adapter_lpuart.o  ./board/board.o ./board/clock_config.o ./board/hardware_init.o ./board/peripherals.o ./board/pin_mux.o   
+Memory region         Used Size  Region Size  %age Used
+  PROGRAM_FLASH0:       20704 B         1 MB      1.97%
+  PROGRAM_FLASH1:           0 B         1 MB      0.00%
+            SRAM:        8972 B       384 KB      2.28%
+           SRAMX:           0 B        96 KB      0.00%
+           SRAMH:           0 B        32 KB      0.00%
+         USB_RAM:           0 B         4 KB      0.00%
+Finished building target: nxpcup-linefollower.axf
+ 
+Performing post-build steps
+arm-none-eabi-size "nxpcup-linefollower.axf"; # arm-none-eabi-objcopy -v -O binary "nxpcup-linefollower.axf" "nxpcup-linefollower.bin" ; # checksum -p MCXN947 -d "nxpcup-linefollower.bin";
+   text	   data	    bss	    dec	    hex	filename
+  20620	     84	   8888	  29592	   7398	nxpcup-linefollower.axf
+ 
+19:57:46 **** Incremental Build of configuration Debug for project nxpcup-linefollower ****
+make -r -j32 all 
+make[1]: Nothing to be done for 'main-build'.
+Performing post-build steps
+arm-none-eabi-size "nxpcup-linefollower.axf"; # arm-none-eabi-objcopy -v -O binary "nxpcup-linefollower.axf" "nxpcup-linefollower.bin" ; # checksum -p MCXN947 -d "nxpcup-linefollower.bin";
+   text	   data	    bss	    dec	    hex	filename
+  20620	     84	   8888	  29592	   7398	nxpcup-linefollower.axf
+ 

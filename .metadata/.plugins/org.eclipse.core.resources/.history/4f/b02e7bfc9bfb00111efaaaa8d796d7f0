@@ -1,0 +1,31 @@
+/*
+ * maze_solver.h - Line maze solver for the NXP Cup line follower
+ * (FRDM-MCXN947 + NXPCUP shield, 8 digital IR sensors S10..S17, 2x DRV8833).
+ *
+ * Same logic as Unibuc Robotics Lab 9/10 (junction detection from the sensor
+ * mask, hand rule, L/S/R/B log, route simplification and replay), ported from
+ * ESP32/ESP-IDF to MCUXpresso SDK.
+ *
+ * Usage: in your main.c, after the board/hardware init from the project:
+ *
+ *     #include "maze_solver.h"
+ *     int main(void) {
+ *         ... existing init (BOARD_InitHardware / hardware_init, etc.) ...
+ *         maze_main();          // never returns
+ *     }
+ */
+#ifndef MAZE_SOLVER_H
+#define MAZE_SOLVER_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Entry point. Runs the mode selected by MAZE_MODE in maze_solver.c. */
+void maze_main(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* MAZE_SOLVER_H */
