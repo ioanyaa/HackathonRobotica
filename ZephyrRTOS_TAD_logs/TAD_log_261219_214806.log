@@ -1,0 +1,10 @@
+"Task Aware Debugger for GDB" version 25.6.0 (202506250844)
+Copyright 2016-2025 NXP
+==================================
+21:47:56.153 INFO: [ZephyrRTOS] .config file could not be read [C:\Users\ioana\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\nxpcup-linefollower\Debug\.config (The system cannot find the file specified)]
+21:47:56.153 INFO: [TadModel] DSF session ID 31 has started.
+21:48:00.541 INFO: [TadState] TAD state changed: DEBUG_STARTED -> DEBUG_INIT_0 (RESUMED, USER_REQUEST)
+21:48:00.555 INFO: [TadState] TAD state changed: DEBUG_INIT_0 -> DEBUG_INIT_1 (SUSPENDED, SIGNAL)
+21:48:02.884 INFO: [TadState] TAD state changed: DEBUG_INIT_1 -> DEBUG_SUSPENDED (RESUMED, USER_REQUEST)
+21:48:02.923 INFO: [TadState] TAD state changed: DEBUG_SUSPENDED -> DEBUG_SUSPENDED (SUSPENDED, BREAKPOINT)
+21:48:06.988 INFO: [TadModel] DSF session ID 31 has ended.

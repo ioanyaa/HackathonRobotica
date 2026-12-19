@@ -38,9 +38,11 @@ void    maze_hw_brake(void);
  *       in dead ends, reaches the finish, prints the full route
  *   3 : CHECKPOINT 3 - maze solver with minimization: as 2, but removes
  *       dead-end detours while exploring, then replays the short route
- *   4 : motor test, WHEELS IN THE AIR: left, right, both, back, spins */
+ *   4 : motor test, WHEELS IN THE AIR: left, right, both, back, spins
+ *   5 : straight test: ignores the line, drives straight ahead for
+ *       STRAIGHT_TEST_MS, then stops. Use it to tune TRIM_LEFT/TRIM_RIGHT */
 #ifndef CHECKPOINT
-#define CHECKPOINT 4
+#define CHECKPOINT 5
 #endif
 
 /* Serial log through the SDK debug console (MCU-Link USB VCOM). */
@@ -48,15 +50,25 @@ void    maze_hw_brake(void);
 #define MAZE_USE_PRINTF 1
 #endif
 
+/* FRONT = the sensor side. LEFT/RIGHT = as seen standing BEHIND the robot,
+ * sensors pointing away from you. Check with CHECKPOINT 4 (motors) and
+ * CHECKPOINT 0 (tape on the left -> 11000000). */
+
 /* Sensors. raw_S1x() should end up as 1 = black tape after this setting.
  * Check in SENSOR_TEST: tape under a sensor must print '1'. */
 #define LINE_ACTIVE_HIGH      1   /* 0 if the comparators give 0 over black */
 #define REVERSE_SENSOR_ORDER  0   /* 1 if a left-to-right sweep prints right-to-left */
 
 /* Motors. Per the repo docs speed1 = right motor, speed2 = left motor. */
-#define SWAP_MOTORS           0   /* 1 if left/right are swapped */
-#define INVERT_LEFT           1   /* 1 if the left wheel runs backwards */
-#define INVERT_RIGHT          0   /* 1 if the right wheel runs backwards */
+#define SWAP_MOTORS           1   /* 1 if left/right are swapped */
+#define INVERT_LEFT           0   /* 1 if the left wheel runs backwards */
+#define INVERT_RIGHT          1   /* 1 if the right wheel runs backwards */
+
+/* Per-wheel trim, in percent. If the robot drifts when it should go
+ * straight, lower the FASTER wheel: drifts LEFT -> right wheel is faster
+ * -> lower TRIM_RIGHT (e.g. 95). Tune with CHECKPOINT 5. */
+#define TRIM_LEFT             100
+#define TRIM_RIGHT            52
 
 /* Hand rule: 1 = left hand (L > S > R > B), 0 = right hand (R > S > L > B). */
 #ifndef USE_LEFT_HAND
@@ -64,11 +76,12 @@ void    maze_hw_brake(void);
 #endif
 
 /* Speeds, in HbridgeSpeed units (-100..100). Start low, raise later. */
-#define BASE_SPEED            30  /* cruise on a segment (explore) */
-#define REPLAY_SPEED          38  /* cruise on a segment (replay) */
-#define SLOW_SPEED            22  /* crossing a junction bar */
-#define TURN_SPEED            28  /* pivot turns */
-#define MAX_SPEED             70
+#define BASE_SPEED            45  /* cruise on a segment (explore) */
+#define REPLAY_SPEED          55  /* cruise on a segment (replay) */
+#define SLOW_SPEED            35  /* crossing a junction bar */
+#define TURN_SPEED            40  /* pivot turns */
+#define SEARCH_SPEED          35  /* start: pivot while looking for the line */
+#define MAX_SPEED             85
 
 /* Controller. Error is in sensor units: -3.5 (line far left) .. +3.5. */
 #define KP                    9.0f
@@ -76,8 +89,13 @@ void    maze_hw_brake(void);
 
 /* Timing. Loop period is fixed; all times are in ms. */
 #define LOOP_MS               5
-#define START_DELAY_MS        3000  /* line must be centred, then this wait */
+#define START_DELAY_MS        2000  /* after power-on: hands off, then search */
+#define SEARCH_SPIN_MS        6000  /* start: pivot this long (~1 turn) per try */
+#define SEARCH_FWD_MS         400   /* start: no line in a full turn, creep forward */
+#define SEARCH_TIMEOUT_MS     20000 /* start: give up after this */
 #define JUNCTION_SAMPLES      3     /* consecutive wide samples = junction */
+#define JUNCTION_MIN_BITS     3     /* tape bits (incl. an edge one) = junction.
+                                       Raise to 4 if curves are taken as junctions */
 #define REARM_SAMPLES         6     /* clean single-line samples before next junction */
 #define BAR_TIMEOUT_MS        700   /* max time to get across a junction bar */
 #define INCH_MS               110   /* extra forward so the axle sits on the junction */
@@ -171,6 +189,8 @@ static int clampi(int v, int lo, int hi) { return v < lo ? lo : (v > hi ? hi : v
 
 static void drive(int left, int right)
 {
+    left  = left  * TRIM_LEFT  / 100;
+    right = right * TRIM_RIGHT / 100;
     left  = clampi(left,  -MAX_SPEED, MAX_SPEED);
     right = clampi(right, -MAX_SPEED, MAX_SPEED);
 #if INVERT_LEFT
@@ -189,6 +209,20 @@ static void drive(int left, int right)
 static void brake(void)
 {
     maze_hw_brake();
+}
+
+static void coast(void)
+{
+    maze_hw_motors(0, 0);
+}
+
+/* Short hard brake to kill the wheels' momentum, then release the bridge.
+ * Use this wherever the robot stays stopped for a while. */
+static void brake_stop(void)
+{
+    brake();
+    wait_ms(35);
+    coast();
 }
 
 /* ----------------------------- sensing ------------------------------- */
@@ -217,7 +251,7 @@ static bool line_position(uint8_t m, float *pos)
  * A centred line is 2 bits wide; a bar reaching an edge is at least 4. */
 static bool is_wide(uint8_t m)
 {
-    return (m & M_EDGES) && (m & M_CENTER_WIDE) && popcount8(m) >= 4;
+    return (m & M_EDGES) && (m & M_CENTER_WIDE) && popcount8(m) >= JUNCTION_MIN_BITS;
 }
 
 static bool is_clean_line(uint8_t m)
@@ -368,17 +402,30 @@ static jx_result_t cross_junction(exits_t *ex)
         tick();
     }
 
-    /* Inch forward. The straight check happens at the end of it. */
+    /* Inch forward so the axle sits on the junction. During the first half
+     * keep collecting side exits (entering a crossing at a slight angle). */
     for (uint32_t t = 0; t < INCH_MS; t += LOOP_MS) {
+        if (t < INCH_MS / 2) {
+            uint8_t m = read_mask();
+            if (m & M_LEFT_EDGE)  ex->left = true;
+            if (m & M_RIGHT_EDGE) ex->right = true;
+        }
         drive(SLOW_SPEED, SLOW_SPEED);
         tick();
     }
     brake();
     wait_ms(30);
 
-    uint8_t m = read_mask();
-    if (popcount8(m) >= FINISH_MIN_BITS) return JX_FINISH;
-    ex->straight = (m & M_CENTER_WIDE) != 0;
+    /* Vote over 3 readings for straight and finish. */
+    int straightVotes = 0, finishVotes = 0;
+    for (int i = 0; i < 3; ++i) {
+        uint8_t m = read_mask();
+        if (popcount8(m) >= FINISH_MIN_BITS) ++finishVotes;
+        if (m & M_CENTER_WIDE)               ++straightVotes;
+        tick();
+    }
+    if (finishVotes >= 2) return JX_FINISH;
+    ex->straight = straightVotes >= 2;
     return JX_EXITS;
 }
 
@@ -407,24 +454,77 @@ static bool turn(char dir)
 
 static void stop_forever(const char *why)
 {
-    brake();
+    brake_stop();
     LOG("STOP: %s\r\n", why);
     for (;;) wait_ms(1000);
 }
 
-/* Wait until the robot sits on a centred, clean line for a while. */
+/* Start: find the line by itself, turn onto it, centre on it.
+ * Put the robot anywhere near the line and switch on. It pivots on the spot
+ * looking for the tape; if a full turn finds nothing it creeps forward and
+ * tries again. Once any sensor sees tape it turns toward it until the tape
+ * is under the centre sensors. */
+static bool find_line(void)
+{
+    LOG("Searching for the line...\r\n");
+    uint32_t start = s_ms;
+    uint32_t phaseStart = s_ms;
+    bool spinning = true;
+    int centred = 0;
+
+    while (s_ms - start < SEARCH_TIMEOUT_MS) {
+        uint8_t m = read_mask();
+        float pos;
+        bool line = line_position(m, &pos) && popcount8(m) <= 4;
+
+        if (line && (m & M_CENTER) && pos > -1.0f && pos < 1.0f) {
+            brake();                               /* on the line, centred */
+            if (++centred >= 40 / LOOP_MS) {
+                LOG("Line found.\r\n");
+                s_lastErr = 0.0f;
+                return true;
+            }
+        } else if (line) {
+            centred = 0;                           /* seen, turn toward it */
+            if (pos < 0) drive(-SEARCH_SPEED, SEARCH_SPEED);
+            else         drive(SEARCH_SPEED, -SEARCH_SPEED);
+            phaseStart = s_ms;
+            spinning = true;
+        } else {
+            centred = 0;                           /* nothing: search pattern */
+            if (spinning) {
+                drive(-SEARCH_SPEED, SEARCH_SPEED);
+                if (s_ms - phaseStart >= SEARCH_SPIN_MS) { spinning = false; phaseStart = s_ms; }
+            } else {
+                drive(SLOW_SPEED, SLOW_SPEED);
+                if (s_ms - phaseStart >= SEARCH_FWD_MS) { spinning = true; phaseStart = s_ms; }
+            }
+        }
+        tick();
+    }
+    brake_stop();
+    return false;
+}
+
 static void wait_for_start(void)
 {
-    LOG("Place the robot on the start line.\r\n");
+    LOG("Starting in %d ms. Hands clear.\r\n", START_DELAY_MS);
+    wait_ms(START_DELAY_MS);
+    if (!find_line()) stop_forever("no line found");
+}
+
+/* Replay: wait until the robot has been put back down on a line
+ * (lifted or on the finish band the sensors read all-black), then start. */
+static void wait_for_put_back(void)
+{
+    LOG("Put the robot back near the start line.\r\n");
     int ok = 0;
     while (ok < 1000 / LOOP_MS) {
         uint8_t m = read_mask();
-        ok = (is_clean_line(m) && (m & M_CENTER)) ? ok + 1 : 0;
+        ok = (m != 0 && popcount8(m) <= 4) ? ok + 1 : 0;
         tick();
     }
-    LOG("Starting in %d ms. Hands clear.\r\n", START_DELAY_MS);
-    wait_ms(START_DELAY_MS);
-    s_lastErr = 0.0f;
+    wait_for_start();
 }
 
 /* ------------------------------ modes -------------------------------- */
@@ -437,7 +537,7 @@ static void print_mask(uint8_t m)
 /* Desk test (like Lab 10 Appendix A in USB mode): motors stay off. */
 MAYBE_UNUSED static void mode_sensor_test(void)
 {
-    brake();
+    brake_stop();
     LOG("\r\nDecision preview (%s hand):\r\n", USE_LEFT_HAND ? "left" : "right");
     static const exits_t tests[] = {
         {1, 0, 1}, {1, 1, 1}, {0, 1, 1}, {1, 1, 0},
@@ -508,7 +608,7 @@ static bool run_explore(bool simplify)
         } else {
             exits_t ex;
             jx_result_t j = cross_junction(&ex);
-            if (j == JX_FINISH) { brake(); return true; }
+            if (j == JX_FINISH) { brake_stop(); return true; }
             if (j == JX_ERROR)  { LOG("junction timeout\r\n"); return false; }
             c = choose(ex);
             LOG("L/S/R=%d/%d/%d -> %c\r\n", ex.left, ex.straight, ex.right, c);
@@ -527,17 +627,15 @@ static bool run_replay(void)
 
         exits_t ex;
         jx_result_t j = cross_junction(&ex);
-        if (j == JX_FINISH) { brake(); return i == s_pathLen; }
+        if (j == JX_FINISH) { brake_stop(); return i == s_pathLen; }
         if (j == JX_ERROR)  return false;
         if (i >= s_pathLen) { LOG("replay: route ran out\r\n"); return false; }
 
         char c = s_path[i++];
         bool possible = (c == 'L' && ex.left) || (c == 'R' && ex.right) ||
                         (c == 'S' && ex.straight);
-        if (!possible) {
-            LOG("replay: %c not available at step %d\r\n", c, i);
-            return false;
-        }
+        if (!possible)   /* sensor glitch at speed: trust the stored route */
+            LOG("replay WARNING: %c not confirmed at step %d, doing it anyway\r\n", c, i);
         if (!turn(c)) return false;
     }
 }
@@ -562,9 +660,9 @@ MAYBE_UNUSED static void checkpoint3_maze_minimized(void)
      * does not count as "centred clean line", so this waits for you. */
     for (;;) {
         wait_ms(3000);
-        wait_for_start();
+        wait_for_put_back();
         bool ok = run_replay();
-        brake();
+        brake_stop();
         LOG(ok ? "Replay reached the finish.\r\n" : "Replay failed.\r\n");
     }
 }
@@ -590,16 +688,34 @@ MAYBE_UNUSED static void checkpoint4_motor_test(void)
             LOG("%u: %s\r\n", i + 1, steps[i].what);
             drive(steps[i].l, steps[i].r);
             wait_ms(2000);
-            brake();
+            brake_stop();
             wait_ms(1000);
         }
         LOG("--- repeat ---\r\n");
     }
 }
 
+/* CHECKPOINT 5: drive straight, no sensors. Put a strip of tape on the
+ * floor as a reference, start behind it and watch where the robot ends up.
+ * Switch S1 off and on to run it again. */
+#define STRAIGHT_TEST_SPEED   BASE_SPEED
+#define STRAIGHT_TEST_MS      500000
+MAYBE_UNUSED static void checkpoint5_straight_test(void)
+{
+    LOG("Straight test in %d ms. Hands clear.\r\n", START_DELAY_MS);
+    wait_ms(START_DELAY_MS);
+    LOG("Driving straight at %d (trim L=%d%% R=%d%%)\r\n",
+        STRAIGHT_TEST_SPEED, TRIM_LEFT, TRIM_RIGHT);
+    for (uint32_t t = 0; t < STRAIGHT_TEST_MS; t += LOOP_MS) {
+        drive(STRAIGHT_TEST_SPEED, STRAIGHT_TEST_SPEED);
+        tick();
+    }
+    stop_forever("straight test done");
+}
+
 void maze_main(void)
 {
-    brake();
+    brake_stop();
 #if CHECKPOINT == 0
     mode_sensor_test();
 #elif CHECKPOINT == 1
@@ -608,6 +724,8 @@ void maze_main(void)
     checkpoint2_maze_solver();
 #elif CHECKPOINT == 4
     checkpoint4_motor_test();
+#elif CHECKPOINT == 5
+    checkpoint5_straight_test();
 #else
     checkpoint3_maze_minimized();
 #endif

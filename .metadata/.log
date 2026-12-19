@@ -92,3 +92,276 @@ This warning can be switched off on the Team > Git > Confirmations and Warnings 
 
 !ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 19:57:50.163
 !MESSAGE Telnet session connected on port 3330->61604 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:20:33.035
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 20:20:34.042
+!MESSAGE RedlinkServer telnet session connected on port 3025->49674 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:20:36.496
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=49675, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 20:20:39.005
+!MESSAGE Telnet session connected on port 3330->49690 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:29:09.882
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 20:29:10.890
+!MESSAGE RedlinkServer telnet session connected on port 3025->51214 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:29:13.298
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=51220, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 20:29:15.859
+!MESSAGE Telnet session connected on port 3330->51232 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:30:57.707
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 20:30:58.726
+!MESSAGE RedlinkServer telnet session connected on port 3025->64721 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:31:01.160
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=64723, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 20:31:03.885
+!MESSAGE Telnet session connected on port 3330->64736 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:40:18.857
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 20:40:19.864
+!MESSAGE RedlinkServer telnet session connected on port 3025->55469 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:40:22.200
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=55471, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 20:40:24.915
+!MESSAGE Telnet session connected on port 3330->55486 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:55:10.037
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 20:55:11.044
+!MESSAGE RedlinkServer telnet session connected on port 3025->50322 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:55:27.127
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 20:55:28.145
+!MESSAGE RedlinkServer telnet session connected on port 3025->57178 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:55:30.547
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=57180, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 20:55:33.264
+!MESSAGE Telnet session connected on port 3330->54247 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:56:51.636
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 20:56:52.655
+!MESSAGE RedlinkServer telnet session connected on port 3025->54273 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 20:56:55.080
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=54275, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 20:56:57.588
+!MESSAGE Telnet session connected on port 3330->62241 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:23:20.069
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:23:21.078
+!MESSAGE RedlinkServer telnet session connected on port 3025->63526 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:23:23.451
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=63528, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:23:25.946
+!MESSAGE Telnet session connected on port 3330->63544 @ 127.0.0.1
+
+!ENTRY com.nxp.mcuxpresso.core.debug 4 0 2026-12-19 21:24:39.911
+!MESSAGE There is already a running debug session for the launch configuration 'nxpcup-linefollower LinkServer Debug'.
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:24:51.738
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:24:52.756
+!MESSAGE RedlinkServer telnet session connected on port 3025->50238 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:24:55.216
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=50239, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:24:57.785
+!MESSAGE Telnet session connected on port 3330->50251 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:27:11.669
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:27:12.692
+!MESSAGE RedlinkServer telnet session connected on port 3025->59543 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:27:15.096
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=59545, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:27:17.787
+!MESSAGE Telnet session connected on port 3330->59559 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:28:43.979
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:28:44.986
+!MESSAGE RedlinkServer telnet session connected on port 3025->51418 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:28:47.288
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=51420, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:28:49.813
+!MESSAGE Telnet session connected on port 3330->51432 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:30:01.748
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:30:02.765
+!MESSAGE RedlinkServer telnet session connected on port 3025->64944 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:30:05.064
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=64945, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:30:07.752
+!MESSAGE Telnet session connected on port 3330->64959 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:31:09.405
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:31:10.421
+!MESSAGE RedlinkServer telnet session connected on port 3025->64979 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:31:12.726
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=64981, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:31:15.444
+!MESSAGE Telnet session connected on port 3330->64994 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:36:39.537
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:36:40.548
+!MESSAGE RedlinkServer telnet session connected on port 3025->55007 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:36:42.852
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=55008, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:36:45.562
+!MESSAGE Telnet session connected on port 3330->55022 @ 127.0.0.1
+
+!ENTRY com.nxp.mcuxpresso.core.debug 4 0 2026-12-19 21:42:46.833
+!MESSAGE There is already a running debug session for the launch configuration 'nxpcup-linefollower LinkServer Debug'.
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 4 2026-12-19 21:43:35.461
+!MESSAGE NullPointerException while trying to calculated source lookup path. This can be ignored if it occurs while terminating a debug session. See Bug 500988.
+!STACK 0
+java.lang.NullPointerException: Cannot read the array length because "containers" is null
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.collectSubstitutionsPaths(GdbSourceLookupDirector.java:102)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.collectSubstitutionsPaths(GdbSourceLookupDirector.java:146)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.getSubstitutionsPaths(GdbSourceLookupDirector.java:72)
+	at org.eclipse.cdt.dsf.gdb.service.GDBSourceLookup.getSubstitutionsPaths(GDBSourceLookup.java:124)
+	at org.eclipse.cdt.dsf.gdb.service.GDBSourceLookup.sourceContainersChanged(GDBSourceLookup.java:139)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupParticipant.sourceContainersChangedOnDispatchThread(GdbSourceLookupParticipant.java:120)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupParticipant$1.run(GdbSourceLookupParticipant.java:85)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+!ENTRY com.nxp.mcuxpresso.core.debug 4 0 2026-12-19 21:43:35.467
+!MESSAGE There is already a running debug session for the launch configuration 'nxpcup-linefollower LinkServer Debug'.
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 4 2026-12-19 21:43:42.195
+!MESSAGE NullPointerException while trying to calculated source lookup path. This can be ignored if it occurs while terminating a debug session. See Bug 500988.
+!STACK 0
+java.lang.NullPointerException: Cannot read the array length because "containers" is null
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.collectSubstitutionsPaths(GdbSourceLookupDirector.java:102)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.collectSubstitutionsPaths(GdbSourceLookupDirector.java:146)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.getSubstitutionsPaths(GdbSourceLookupDirector.java:72)
+	at org.eclipse.cdt.dsf.gdb.service.GDBSourceLookup.getSubstitutionsPaths(GDBSourceLookup.java:124)
+	at org.eclipse.cdt.dsf.gdb.service.GDBSourceLookup.sourceContainersChanged(GDBSourceLookup.java:139)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupParticipant.sourceContainersChangedOnDispatchThread(GdbSourceLookupParticipant.java:120)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupParticipant$1.run(GdbSourceLookupParticipant.java:85)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+!ENTRY com.nxp.mcuxpresso.core.debug 4 0 2026-12-19 21:43:42.200
+!MESSAGE There is already a running debug session for the launch configuration 'nxpcup-linefollower LinkServer Debug'.
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:43:56.263
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:43:57.274
+!MESSAGE RedlinkServer telnet session connected on port 3025->63199 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:43:59.290
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=51078, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:44:01.846
+!MESSAGE Telnet session connected on port 3330->51091 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:44:34.953
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:44:35.969
+!MESSAGE RedlinkServer telnet session connected on port 3025->51790 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:44:45.679
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=51794, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:44:48.183
+!MESSAGE Telnet session connected on port 3330->51808 @ 127.0.0.1
+
+!ENTRY com.nxp.mcuxpresso.core.debug 4 0 2026-12-19 21:45:52.373
+!MESSAGE There is already a running debug session for the launch configuration 'nxpcup-linefollower LinkServer Debug'.
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:46:01.151
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:46:02.169
+!MESSAGE RedlinkServer telnet session connected on port 3025->56140 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:46:04.509
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=56141, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:46:07.048
+!MESSAGE Telnet session connected on port 3330->56154 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:47:54.289
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:47:55.307
+!MESSAGE RedlinkServer telnet session connected on port 3025->60090 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:47:57.741
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=60093, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:48:00.245
+!MESSAGE Telnet session connected on port 3330->60105 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:49:06.584
+!MESSAGE Trying to connect to redlink server on port 3025.
+
+!ENTRY com.nxp.mcuxpresso.core.debug.support.linkserver 1 0 2026-12-19 21:49:07.602
+!MESSAGE RedlinkServer telnet session connected on port 3025->60125 @ 127.0.0.1
+
+!ENTRY com.crt.log 1 0 2026-12-19 21:49:09.973
+!MESSAGE Starting GDB server [ C:/nxp/LinkServer_25.6.131/binaries/crt_emu_cm_redlink, --server, :10989, -msg-port=60127, -g, -mi, -2, -pMCXN947, -vendor=NXP, --bootromstall, 0x50000040, --reset=, -ProbeHandle=1, -CoreIndex=0, -cache=disable, --flash-hashing, --flash-driver=, -x, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/nxpcup-linefollower/Debug, --flash-dir, C:/nxp/LinkServer_25.6.131/binaries/Flash, --flash-dir, C:/Users/ioana/Documents/MCUXpressoIDE_25.6.136/workspace/nxpcup-linefollower/.mcuxpressoide_packages_support/MCXN947_support/Flash, --telnet, 3330, --romstalldelay, 600 ]
+
+!ENTRY com.nxp.mcuxpresso.core.debug 1 0 2026-12-19 21:49:12.476
+!MESSAGE Telnet session connected on port 3330->60429 @ 127.0.0.1
