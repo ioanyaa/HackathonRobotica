@@ -137,13 +137,14 @@ void    maze_hw_brake(void);
 #define SEARCH_TIMEOUT_MS     20000 /* start: give up after this */
 #define JUNCTION_SAMPLES      3     /* consecutive wide samples (15 ms) = junction */
 #define JUNCTION_MIN_BITS     5     /* >= 5 bits rejects 4-bit tilted straight lines (0x0F/0xF0); all real bars are 5-8 bits */
-#define EDGE_CONFIRM_HITS     2     /* min hits on L/R edge sensors to latch a side exit */
+#define EDGE_CONFIRM_HITS     6     /* min hits (30 ms) on both edge sensors to latch a side exit; real bars are 13-28 */
 #define REARM_SAMPLES         4     /* clean single-line samples (20 ms) before next junction */
 #define BAR_TIMEOUT_MS        700   /* max time to get across a junction bar */
 #define INCH_MS               145   /* extra forward so the axle (~14 cm behind QTR) sits on the junction */
-#define FINISH_MS             125   /* wide band (>= FINISH_MIN_BITS) this long = finish */
+#define FINISH_MS             190   /* wide band (>= FINISH_MIN_BITS) this long (~6.5 cm) = finish; rejects crooked T-bars */
 #define FINISH_MIN_BITS       6
 #define LOST_CONFIRM_MS       65    /* no tape this long, centred = dead end */
+#define DEAD_END_ADVANCE_MS   100   /* extra creep (~3.5 cm) past tip: clears short dead ends without falling off board edge */
 #define RECOVER_TIMEOUT_MS    500   /* line escaped sideways: pivot back, else dead end */
 #define TURN_MIN_MS           95    /* Phase 1 min time before confirming old line is cleared (90°) */
 #define TURN_B_MIN_MS         380   /* Phase 1 min time for 180° 'B' (~105-120°, skips neighboring lines) */
@@ -753,11 +754,11 @@ static void print_path(const char *label)
 /* Follow the line until a junction or a dead end.
  * The junction we just left must clear first (re-arm), so one junction
  * is never counted twice. Baseline motion logic preserved identically. */
-static seg_result_t follow_segment(int base)
+static seg_result_t follow_segment(int base, bool startArmed)
 {
     int wideCount = 0;
     int cleanCount = 0;
-    bool armed = false;
+    bool armed = startArmed;
     uint32_t lostSince = 0;
     bool lost = false;
     uint32_t lastEdgeMs = 0;
@@ -780,7 +781,7 @@ static seg_result_t follow_segment(int base)
                 popcount8(recentEdgeMask) >= 4 &&
                 (recentEdgeMask & M_CENTER) &&
                 ((recentEdgeMask & 0x01u) || (recentEdgeMask & 0x80u)) &&
-                (recentLeftHits >= EDGE_CONFIRM_HITS || recentRightHits >= EDGE_CONFIRM_HITS)) {
+                (recentLeftHits >= 3 || recentRightHits >= 3)) {
                 s_wideMask |= recentEdgeMask;
                 s_leftHits = recentLeftHits;
                 s_rightHits = recentRightHits;
@@ -791,6 +792,13 @@ static seg_result_t follow_segment(int base)
                 /* Line ended under the centre: creep a bit, then call dead end. */
                 drive(SLOW_SPEED, SLOW_SPEED);
                 if (s_ms - lostSince >= LOST_CONFIRM_MS) {
+                    /* Advance rear axle closer to tip so 180° spin keeps the
+                     * 14 cm sensor bar inside a short dead end before the junction. */
+                    for (uint32_t t = 0; t < DEAD_END_ADVANCE_MS; t += LOOP_MS) {
+                        if (read_mask() != 0u) break;
+                        drive(SLOW_SPEED, SLOW_SPEED);
+                        tick();
+                    }
                     brake_stop();
                     return SEG_DEAD_END;
                 }
@@ -817,16 +825,16 @@ static seg_result_t follow_segment(int base)
                 recentRightHits = 0;
                 recentEdgeMask = 0;
             }
-            if (m & M_EDGES) {
+            if ((m & M_LEFT_EDGE) == M_LEFT_EDGE || (m & M_RIGHT_EDGE) == M_RIGHT_EDGE) {
                 lastEdgeMs = s_ms;
                 recentEdgeMask |= m;
-                if (m & M_LEFT_EDGE)  ++recentLeftHits;
-                if (m & M_RIGHT_EDGE) ++recentRightHits;
+                if ((m & M_LEFT_EDGE) == M_LEFT_EDGE)   ++recentLeftHits;
+                if ((m & M_RIGHT_EDGE) == M_RIGHT_EDGE) ++recentRightHits;
             }
             if (is_wide(m)) {
                 s_wideMask |= m;
-                if (m & M_LEFT_EDGE)  ++s_leftHits;
-                if (m & M_RIGHT_EDGE) ++s_rightHits;
+                if ((m & M_LEFT_EDGE) == M_LEFT_EDGE)   ++s_leftHits;
+                if ((m & M_RIGHT_EDGE) == M_RIGHT_EDGE) ++s_rightHits;
                 ++wideCount;
             } else {
                 wideCount = 0;
@@ -891,8 +899,8 @@ static jx_result_t cross_junction(exits_t *ex)
 
     for (;;) {
         uint8_t m = read_mask();
-        if (m & M_LEFT_EDGE)  { ++leftHits;  wMask |= m; }
-        if (m & M_RIGHT_EDGE) { ++rightHits; wMask |= m; }
+        if ((m & M_LEFT_EDGE) == M_LEFT_EDGE)   { ++leftHits;  wMask |= m; }
+        if ((m & M_RIGHT_EDGE) == M_RIGHT_EDGE) { ++rightHits; wMask |= m; }
 
         if (popcount8(m) >= FINISH_MIN_BITS) {
             if (!wide) { wide = true; wideSince = s_ms; }
@@ -946,8 +954,8 @@ static jx_result_t cross_junction(exits_t *ex)
             wide = false;
         }
         if (t < INCH_MS / 2) {
-            if (m & M_LEFT_EDGE)  { ++leftHits;  wMask |= m; }
-            if (m & M_RIGHT_EDGE) { ++rightHits; wMask |= m; }
+            if ((m & M_LEFT_EDGE) == M_LEFT_EDGE)   { ++leftHits;  wMask |= m; }
+            if ((m & M_RIGHT_EDGE) == M_RIGHT_EDGE) { ++rightHits; wMask |= m; }
             drive(SLOW_SPEED, SLOW_SPEED);
         } else if (is_single_line_ahead(m)) {
             float p = 0.0f;
@@ -1193,7 +1201,7 @@ MAYBE_UNUSED static void checkpoint1_line_follower(void)
     bb_begin_run();
     wait_for_start();
     for (;;) {
-        seg_result_t r = follow_segment(BASE_SPEED);
+        seg_result_t r = follow_segment(BASE_SPEED, false);
         if (r != SEG_JUNCTION) stop_forever("line lost");
 
         exits_t ex;
@@ -1213,8 +1221,9 @@ MAYBE_UNUSED static void checkpoint1_line_follower(void)
 static bool run_explore(bool simplify)
 {
     s_pathLen = 0;
+    bool prevWasDeadEnd = false;
     for (;;) {
-        seg_result_t r = follow_segment(BASE_SPEED);
+        seg_result_t r = follow_segment(BASE_SPEED, prevWasDeadEnd);
         if (r == SEG_ERROR) {
             s_lastLeftHits = s_lastRightHits = s_lastStraightV = 0;
             bb_log_event(0, 0, (exits_t){false, false, false}, false, '!', 0u, BB_CODE_LINE_LOST);
@@ -1266,6 +1275,7 @@ static bool run_explore(bool simplify)
             LOG("turn timeout\r\n");
             return false;
         }
+        prevWasDeadEnd = isDead;
     }
 }
 
@@ -1273,7 +1283,7 @@ static bool run_replay(void)
 {
     int i = 0;
     for (;;) {
-        seg_result_t r = follow_segment(REPLAY_SPEED);
+        seg_result_t r = follow_segment(REPLAY_SPEED, false);
         if (r != SEG_JUNCTION) { LOG("replay: unexpected dead end/loss\r\n"); return false; }
 
         exits_t ex;
